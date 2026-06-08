@@ -1,0 +1,27 @@
+# Sevadar App Product Requirements & Technical Spec
+
+## User Roles & Permissions
+1.  **Super Admin**: Manage software, approve/remove Admins, system settings.
+2.  **Admin**: Approve Sevadars, manage expenses (categories/types), view daily collections, notify Sevadars, manage their own settings.
+3.  **Sevadar**: Log seva (contributions), make donations, view personal lifetime stats (contribution/visits), manage their own settings, receive notifications.
+
+## Key Features
+*   **Authentication**: Role-based registration with approval workflows (Admin needs Super Admin approval; Sevadar needs Admin approval).
+*   **Donations**: Sevadars can donate (INR). Track Transaction ID, Amount, Timestamp, Date, and Seva Type (Building, Maintenance, Water, Food, Cooking, Shoe, etc.).
+*   **Expense Management**: Admins can add expense categories, types, amounts, and currency (default INR).
+*   **Reporting**: Admin-only view of daily collections.
+*   **Notification System**: Admins can send notifications (Title, Description, optional Image) to specific User IDs.
+*   **Localization**: English and Hindi support.
+*   **Theming**: Role-specific themes (Super Admin vs. Admin vs. Sevadar) that persist once saved.
+
+## Technical Stack
+*   **Database**: Firebase Realtime Database.
+*   **Language**: HTML/JS (simulated Firebase integration logic).
+
+## Screen List
+1.  **Landing/Auth**: Login and Role Selection for Registration.
+2.  **Registration (Sevadar/Admin)**: Multi-step or split registration forms.
+3.  **Super Admin Dashboard**: Admin management and approval queue.
+4.  **Admin Dashboard**: Sevadar approvals, daily collection summary, expense management, and notification center.
+5.  **Sevadar Dashboard**: Seva/Donation logging, personal contribution history, and notification inbox.
+6.  **Settings**: Language and Theme management (role-specific options).

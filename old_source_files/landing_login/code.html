@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SevaPortal - Community Service Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#e9ddff",
+                        "secondary": "#63597c",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "on-background": "#1d1b20",
+                        "secondary-fixed": "#e9ddff",
+                        "surface-container-high": "#ece6ee",
+                        "primary": "#4f378a",
+                        "on-tertiary-container": "#503d00",
+                        "secondary-container": "#e1d4fd",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#cdc0e9",
+                        "primary-container": "#6750a4",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-secondary-fixed": "#1f1635",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#322f35",
+                        "surface-variant": "#e6e0e9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#645a7d",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "tertiary-fixed": "#ffdf93",
+                        "primary-fixed-dim": "#cfbcff",
+                        "tertiary-container": "#c9a74d",
+                        "surface-container-low": "#f8f2fa",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#cbc4d2",
+                        "on-primary-container": "#e0d2ff",
+                        "surface-container": "#f2ecf4",
+                        "on-primary-fixed": "#22005d",
+                        "surface-container-highest": "#e6e0e9",
+                        "on-surface": "#1d1b20",
+                        "surface-bright": "#fdf7ff",
+                        "tertiary": "#765b00",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "surface": "#fdf7ff",
+                        "outline": "#7a7582",
+                        "inverse-primary": "#cfbcff",
+                        "surface-tint": "#6750a4",
+                        "surface-dim": "#ded8e0",
+                        "on-surface-variant": "#494551",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f5eff7",
+                        "on-primary-fixed-variant": "#4f378a",
+                        "background": "#fdf7ff",
+                        "on-error": "#ffffff",
+                        "seva-saffron": "#FF9933"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "lg": "40px",
+                        "base": "8px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "xl": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Source Serif 4"],
+                        "headline-sm": ["Source Serif 4"],
+                        "body-md": ["Work Sans"],
+                        "label-md": ["Work Sans"],
+                        "label-sm": ["Work Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .indicator-strip-primary {
+            border-left: 4px solid #4f378a;
+        }
+        .indicator-strip-saffron {
+            border-left: 4px solid #FF9933;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="bg-surface sticky top-0 z-50 shadow-sm border-b border-outline-variant flex justify-between items-center px-gutter w-full h-16">
+<div class="flex items-center gap-4">
+<span class="text-headline-sm font-headline-sm font-bold text-primary">SevaPortal</span>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<nav class="flex gap-4">
+<a class="text-label-md font-label-md text-primary border-b-2 border-primary py-1" href="#">Home</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary py-1 transition-colors" href="#about">About</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary py-1 transition-colors" href="#impact">Impact</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-outline-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">translate</span>
+<span class="text-label-md font-label-md">EN / HI</span>
+</button>
+<button class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-container p-2 rounded-full">dark_mode</button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-xl text-label-md font-label-md font-semibold hover:shadow-md active:scale-95 transition-all" onclick="scrollToLogin()">
+                Login
+            </button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[870px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-20 filter grayscale" data-alt="A serene temple courtyard at dawn with soft, golden sunlight filtering through ancient arches. The scene is peaceful and spiritual, featuring clean architectural lines and a sense of vast, open space. The lighting is high-key and welcoming, with a color palette of warm creams, subtle purples, and rich saffron accents, reflecting a modern corporate yet soulful aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqry_w0iSavTxnlPRZ-8qrEC1nB_TH57a_ti5Sno-RJ3DqSJ8ETo-nz3M4nL-BmyX0UPGd0vRoAkSJTbygADSAKeuioNdLrExR56Vg3rCjTX-yQZ2sjYVQtgp8-K2DLJV_VP5fmrp913bP3DxEJsOOtaK7VF7ahZpNYj_vAq3iXBjExvsEghrxkwc3dj387rGzgwwy_rTQOzmcBE33KPqzWsS6KZzaDf78AU8ZAK1nRKMDXfp7Xry2xzSlZIMjvNHMOnThG53CjFXp"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+</div>
+<div class="container mx-auto px-gutter relative z-10 grid lg:grid-cols-2 gap-xl items-center">
+<div class="max-w-2xl">
+<span class="bg-secondary-container text-on-secondary-container text-label-sm font-label-sm px-4 py-1.5 rounded-full mb-6 inline-block">Management System for Dharmic Institutions</span>
+<h1 class="text-display-lg font-headline-md leading-tight text-on-background mb-6">
+                        Bridging Administration with <span class="text-primary italic">Selfless Service</span>
+</h1>
+<p class="text-body-lg text-on-surface-variant mb-10 leading-relaxed">
+                        SevaPortal is a comprehensive digital hub designed for the modern Dharmic institution. Manage volunteer logistics, track financial contributions, and coordinate community events with the precision of a corporate dashboard and the heart of a Sevadar.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-seva-saffron text-white px-8 py-4 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all flex items-center gap-2" onclick="scrollToLogin()">
+<span class="material-symbols-outlined">volunteer_activism</span>
+                            Register as Sevadar
+                        </button>
+<button class="border-2 border-primary text-primary px-8 py-4 rounded-xl font-semibold hover:bg-primary/5 transition-all">
+                            Partner Organization
+                        </button>
+</div>
+</div>
+<!-- Feature Bento Grid (Asymmetric) -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white p-6 rounded-xl shadow-sm indicator-strip-primary glass-card mt-8">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">analytics</span>
+<h3 class="text-headline-sm mb-2">Real-time Insights</h3>
+<p class="text-label-md text-on-surface-variant">Track service hours and community impact with granular dashboard reports.</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-sm indicator-strip-saffron glass-card">
+<span class="material-symbols-outlined text-seva-saffron text-4xl mb-4">payments</span>
+<h3 class="text-headline-sm mb-2">Financial Transparency</h3>
+<p class="text-label-md text-on-surface-variant">Secure processing of Guru Dakshina and community project funding.</p>
+</div>
+<div class="col-span-2 bg-primary text-on-primary p-6 rounded-xl shadow-md flex items-center gap-6">
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-4xl">diversity_3</span>
+</div>
+<div>
+<h3 class="text-headline-sm mb-1">Collaborative Spirit</h3>
+<p class="opacity-90">Seamlessly connect Admin teams with thousands of volunteers across global centers.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Login Section -->
+<section class="py-xl bg-surface-container-low" id="login-section">
+<div class="container mx-auto px-gutter max-w-5xl">
+<div class="text-center mb-12">
+<h2 class="text-headline-md text-on-background mb-4">Access Your Portal</h2>
+<p class="text-body-md text-on-surface-variant">Select your role to continue to the Seva Management dashboard.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-6 mb-12">
+<!-- Role Card: Sevadar -->
+<button class="role-selector-card p-6 bg-white rounded-xl border-2 border-transparent hover:border-seva-saffron shadow-sm transition-all text-left flex flex-col items-center text-center" id="btn-sevadar" onclick="toggleLoginForm('sevadar')">
+<div class="w-16 h-16 bg-tertiary-fixed rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-3xl text-tertiary">volunteer_activism</span>
+</div>
+<h4 class="text-headline-sm mb-2">Sevadar</h4>
+<p class="text-label-md text-on-surface-variant">Log your service hours, find new opportunities, and manage your profile.</p>
+</button>
+<!-- Role Card: Admin -->
+<button class="role-selector-card p-6 bg-white rounded-xl border-2 border-transparent hover:border-primary shadow-sm transition-all text-left flex flex-col items-center text-center" id="btn-admin" onclick="toggleLoginForm('admin')">
+<div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-3xl text-primary">admin_panel_settings</span>
+</div>
+<h4 class="text-headline-sm mb-2">Admin</h4>
+<p class="text-label-md text-on-surface-variant">Coordinate tasks, approve Seva logs, and manage local community data.</p>
+</button>
+<!-- Role Card: Super Admin -->
+<button class="role-selector-card p-6 bg-white rounded-xl border-2 border-transparent hover:border-secondary shadow-sm transition-all text-left flex flex-col items-center text-center" id="btn-superadmin" onclick="toggleLoginForm('superadmin')">
+<div class="w-16 h-16 bg-secondary-fixed rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-3xl text-secondary">corporate_fare</span>
+</div>
+<h4 class="text-headline-sm mb-2">Super Admin</h4>
+<p class="text-label-md text-on-surface-variant">Global system configuration, financial auditing, and institution-wide reports.</p>
+</button>
+</div>
+<!-- Interactive Login Form -->
+<div class="bg-white rounded-xl shadow-xl max-w-md mx-auto p-8 border border-outline-variant overflow-hidden transition-all duration-500 opacity-0 transform translate-y-10" id="login-form-container">
+<div class="text-center mb-8">
+<h3 class="text-headline-sm text-primary mb-2" id="form-title">Login to Portal</h3>
+<p class="text-label-md text-on-surface-variant" id="form-subtitle">Please enter your credentials</p>
+</div>
+<form class="space-y-6" onsubmit="event.preventDefault();">
+<div class="space-y-2">
+<label class="block text-label-md font-medium text-on-surface">Official Email or ID</label>
+<input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="example@sevaportal.org" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-label-md font-medium text-on-surface">Password</label>
+<input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="••••••••" type="password"/>
+</div>
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+<input class="rounded text-primary border-outline-variant" type="checkbox"/> Remember me
+                            </label>
+<a class="text-label-sm text-primary font-medium hover:underline" href="#">Forgot Password?</a>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold shadow-md hover:bg-primary-container active:scale-95 transition-all">
+                            Sign In
+                        </button>
+</form>
+<div class="mt-8 pt-6 border-t border-outline-variant text-center">
+<p class="text-label-md text-on-surface-variant">Don't have an account?</p>
+<div class="flex gap-4 justify-center mt-4">
+<button class="text-primary font-bold hover:text-primary-container">Register as Sevadar</button>
+<span class="text-outline">|</span>
+<button class="text-primary font-bold hover:text-primary-container">Register as Admin</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer / Contact -->
+<footer class="bg-surface-container-highest py-16 border-t border-outline-variant">
+<div class="container mx-auto px-gutter grid md:grid-cols-4 gap-12">
+<div class="col-span-2 md:col-span-1">
+<span class="text-headline-sm font-bold text-primary block mb-6">SevaPortal</span>
+<p class="text-body-md text-on-surface-variant mb-6">Empowering communities through selfless service and intelligent resource management.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined">alternate_email</span>
+</a>
+</div>
+</div>
+<div>
+<h5 class="font-bold text-on-surface mb-6 uppercase tracking-wider text-label-sm">System</h5>
+<ul class="space-y-4 text-on-surface-variant text-label-md">
+<li><a class="hover:text-primary" href="#">Dashboard Documentation</a></li>
+<li><a class="hover:text-primary" href="#">Role Permissions</a></li>
+<li><a class="hover:text-primary" href="#">API Integration</a></li>
+<li><a class="hover:text-primary" href="#">Security Protocols</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-on-surface mb-6 uppercase tracking-wider text-label-sm">Institution</h5>
+<ul class="space-y-4 text-on-surface-variant text-label-md">
+<li><a class="hover:text-primary" href="#">About Us</a></li>
+<li><a class="hover:text-primary" href="#">Global Centers</a></li>
+<li><a class="hover:text-primary" href="#">Financial Audits</a></li>
+<li><a class="hover:text-primary" href="#">Impact Stories</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-on-surface mb-6 uppercase tracking-wider text-label-sm">Legal</h5>
+<ul class="space-y-4 text-on-surface-variant text-label-md">
+<li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary" href="#">Compliance</a></li>
+</ul>
+</div>
+</div>
+<div class="container mx-auto px-gutter mt-16 pt-8 border-t border-outline-variant text-center">
+<p class="text-label-sm text-outline">© 2024 SevaPortal Management Hub. Built with Devotion for Global Good.</p>
+</div>
+</footer>
+</main>
+<script>
+        function scrollToLogin() {
+            document.getElementById('login-section').scrollIntoView({ behavior: 'smooth' });
+            // Subtle highlight
+            const roleCards = document.querySelectorAll('.role-selector-card');
+            roleCards.forEach(card => {
+                card.classList.add('ring-2', 'ring-primary-container', 'ring-opacity-50');
+                setTimeout(() => card.classList.remove('ring-2', 'ring-primary-container', 'ring-opacity-50'), 2000);
+            });
+        }
+
+        function toggleLoginForm(role) {
+            const formContainer = document.getElementById('login-form-container');
+            const title = document.getElementById('form-title');
+            const subtitle = document.getElementById('form-subtitle');
+            const roleCards = document.querySelectorAll('.role-selector-card');
+            
+            // Remove previous active styles
+            roleCards.forEach(card => {
+                card.classList.remove('ring-4', 'ring-primary/20', 'scale-105');
+                card.classList.add('opacity-70');
+            });
+
+            // Set current active card
+            const activeCard = document.getElementById(`btn-${role}`);
+            activeCard.classList.add('ring-4', 'ring-primary/20', 'scale-105');
+            activeCard.classList.remove('opacity-70');
+
+            // Update text based on role
+            const roleNames = {
+                'sevadar': 'Sevadar Portal',
+                'admin': 'Admin Portal',
+                'superadmin': 'Super Admin Portal'
+            };
+            const roleColors = {
+                'sevadar': '#FF9933',
+                'admin': '#4f378a',
+                'superadmin': '#63597c'
+            };
+
+            title.innerText = `Login to ${roleNames[role]}`;
+            title.style.color = roleColors[role];
+            subtitle.innerText = `Access your specialized ${role} dashboard and resources.`;
+
+            // Reveal form with animation
+            formContainer.classList.remove('opacity-0', 'translate-y-10');
+            formContainer.classList.add('opacity-100', 'translate-y-0');
+        }
+
+        // Initialize with default hover effects or micro-interactions
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('scale-95');
+            });
+            el.addEventListener('mouseup', () => {
+                el.classList.remove('scale-95');
+            });
+        });
+    </script>
+</body></html>
